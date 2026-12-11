@@ -1,4 +1,9 @@
-import { GIFTS, label } from "./gifts.js";
+import GIFTS from "./gifts.json";
+
+export { GIFTS };
+
+// 結果表示とSlack投稿で使う1行の名前
+export const label = (g) => g.name + (g.note ? `（${g.note}）` : "");
 
 export const COLORS = ["#e63946", "#2a9df4", "#2ec27e", "#9b5de5", "#ff8c1a"];
 const STATE_KEY = "state";

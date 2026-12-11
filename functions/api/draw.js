@@ -1,5 +1,4 @@
-import { GIFTS, label } from "../../src/gifts.js";
-import { COLORS, people, isPerson, load, save, view, json } from "../../src/gacha.js";
+import { GIFTS, label, COLORS, people, isPerson, load, save, view, json } from "../../src/gacha.js";
 
 export async function onRequestPost({ request, env, waitUntil }) {
   const { k, capsuleId } = await request.json().catch(() => ({}));
