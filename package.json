@@ -1,5 +1,5 @@
 {
-  "name": "tanpure-lab",
+  "name": "tanpure-improve-lab",
   "private": true,
   "scripts": {
     "dev": "wrangler pages dev",

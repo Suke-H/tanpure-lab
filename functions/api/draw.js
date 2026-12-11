@@ -1,4 +1,4 @@
-import { GIFTS } from "../../src/gifts.js";
+import { GIFTS, label } from "../../src/gifts.js";
 import { COLORS, people, isPerson, load, save, view, json } from "../../src/gacha.js";
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // 引いた本人のtimesに投稿（失敗しても結果は返す）
   const webhook = ppl[k].slack;
   if (webhook) {
-    const text = `🎁 ${ppl[k].name}さんの誕生日プレゼントは「${GIFTS[g]}」に決まりました！`;
+    const text = `🎁 ${ppl[k].name}さんの誕生日プレゼントは「${label(GIFTS[g])}」に決まりました！`;
     waitUntil(
       fetch(webhook, {
         method: "POST",
@@ -34,5 +34,5 @@ export async function onRequestPost({ request, env, waitUntil }) {
     );
   }
 
-  return json({ gift: GIFTS[g], color: COLORS[capsuleId], name: ppl[k].name, slack: !!webhook });
+  return json({ gift: label(GIFTS[g]), color: COLORS[capsuleId], name: ppl[k].name, slack: !!webhook });
 }

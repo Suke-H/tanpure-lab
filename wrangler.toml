@@ -1,7 +1,14 @@
-name = "tanpure-lab"
+name = "tanpure-improve-lab"
 pages_build_output_dir = "./public"
 compatibility_date = "2025-06-01"
 
 [[kv_namespaces]]
 binding = "GACHA"
 id = "1b98423c96814741b18798d24e08961f"
+
+# プレビュー（テスト）環境は別のKVを使う。本番の状態には触れない
+[env.preview]
+
+[[env.preview.kv_namespaces]]
+binding = "GACHA"
+id = "03f3950326e248c8a6c003891cedd56d"

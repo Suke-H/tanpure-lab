@@ -1,4 +1,4 @@
-import { GIFTS } from "./gifts.js";
+import { GIFTS, label } from "./gifts.js";
 
 export const COLORS = ["#e63946", "#2a9df4", "#2ec27e", "#9b5de5", "#ff8c1a"];
 const STATE_KEY = "state";
@@ -29,10 +29,12 @@ export function json(body, status = 200) {
 export function view(st, k, ppl) {
   const otherKey = Object.keys(ppl).find((x) => x !== k);
   return {
+    gifts: GIFTS,
     name: ppl[k].name,
     other: otherKey ? ppl[otherKey].name : null,
     otherDone: otherKey ? st.res[otherKey] != null : false,
-    mine: st.res[k] != null ? GIFTS[st.res[k]] : null,
+    mine: st.res[k] != null ? label(GIFTS[st.res[k]]) : null,
+    mineId: st.res[k] ?? null,
     caps: COLORS.map((color, id) => ({ id, color })).filter((c) => st.caps[c.id] == null),
   };
 }
